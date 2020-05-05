@@ -78,7 +78,10 @@ Request body example:
   "signature": "0xe0434ea8ff5123a570b6b7e5f1b837af4524372d4552021bfcede66219abe00c
                 376a8c8417299be23938b9644ba922ffd36bbbdd1cdf15719da9b2af9affdec601"
 }
+
 ```
+Successful response must be returned if user's address is equal to address derived from the signature (e.g. [function signatureAddress](https://github.com/idena-network/idena-auth/blob/30c3f8f5406592bb297bd78a4e931ed2228d017b/core/auth.go#L109) to get address from the nonce signature).
+
 Successful response example:
 ```
 {
