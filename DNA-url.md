@@ -74,7 +74,7 @@ Fail response example:
 Request body example:
 ```
 {
-  "token": "singin-0652c409-17ef-4ad6-b580-3faaefcc204d",
+  "token": "428489af-3ca1-4861-b1c7-5f634f6466e2",
   "signature": "0xe0434ea8ff5123a570b6b7e5f1b837af4524372d4552021bfcede66219abe00c
                 376a8c8417299be23938b9644ba922ffd36bbbdd1cdf15719da9b2af9affdec601"
 }
