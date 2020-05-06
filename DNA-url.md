@@ -24,6 +24,7 @@ dna://signin/v1?token=session_token&
             callback_url=https%3A%2F%2Fmywebsite.com&
             nonce_endpoint=https%3A%2F%2Fmywebsite.com%2Fauth%2Fv1%2Fstart-session&
             authentication_endpoint=https%3A%2F%2Fmywebsite.com%2Fauth%2Fv1%2Fauthenticate
+            favicon_url=https%3A%2F%2Fmywebsite.com%2Ffavicon.ico
 ```
 1. `token` is GUID string. It can be generated in the client's browser. 
 
@@ -38,6 +39,8 @@ Successful response with `authenticated` flag has to be provided.
 See example `POST /authenticate` method below.
 
 4. `callback_url` specifies url that will be opened in the client's browser automatically after successful authentication. 
+
+5. `favicon_url` specifies custom url for the icon displayed for user in the Idena app (optional parameter).
 
 ![Sign-in with Idena](https://idena.io/images/SignInWithIdena2.png)
 
