@@ -80,7 +80,27 @@ Request body example:
 }
 
 ```
-Successful response must be returned if user's address is equal to address derived from the signature (e.g. [function signatureAddress](https://github.com/idena-network/idena-auth/blob/30c3f8f5406592bb297bd78a4e931ed2228d017b/core/auth.go#L109) to get address from the nonce signature).
+Successful response must be returned if user's address is equal to address derived from the signature (e.g. [function signatureAddress](https://github.com/idena-network/idena-auth/blob/30c3f8f5406592bb297bd78a4e931ed2228d017b/core/auth.go#L109) to get address from the nonce signature). [Ethereum utils](https://github.com/ethereumjs/ethereumjs-util) can be used for signature verification as following:
+```
+ import {
+   bufferToHex,
+   ecrecover,
+   fromRpcSig,
+   keccak256,
+   pubToAddress,
+   rlp,
+ } from 'ethereumjs-util'
+   ...
+   const nonce = 'signin-0652c409-17ef-4ad6-b580-3faaefcc204d'
+   const signature = '0xe0434ea8ff...'
+   const nonceHash = keccak256(rlp.encode(nonce))
+   const {v, r, s} = fromRpcSig(signature)
+   const pubKey = ecrecover(nonceHash, v, r, s)
+   const addrBuf = pubToAddress(pubKey)
+   const addr = bufferToHex(addrBuf)
+   return addr
+```
+
 
 Successful response example:
 ```
