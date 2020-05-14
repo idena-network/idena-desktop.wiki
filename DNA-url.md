@@ -97,9 +97,30 @@ Successful response must be returned if user's address is equal to address deriv
    const nonce = 'signin-0652c409-17ef-4ad6-b580-3faaefcc204d'
    const signature = '0xe0434ea8ff...'
    const nonceHash = keccak256(rlp.encode(nonce))
+   // nonceHash = [94 17 12 217 227 192 254 107 224 160 204 249 198 10 215 
+   //              80 80 52 201 9 56 92 3 102 27 18 137 255 165 243 224 83] 
+   // or 0x5e110cd9e3c0fe6be0a0ccf9c60ad7505034c909385c03661b1289ffa5f3e053
+
    const {v, r, s} = fromRpcSig(signature)
+   // v = 28
+   // r = [224 67 78 168 255 81 35 165 112 182 183 229 241 184 55 175 
+   //      69 36 55 45 69 82 2 27 252 237 230 98 25 171 224 12] 
+   //   or 0xe0434ea8ff5123a570b6b7e5f1b837af4524372d4552021bfcede66219abe00c
+   // s = [55 106 140 132 23 41 155 226 57 56 185 100 75 169 34 255 211 
+   //      107 187 221 28 223 21 113 157 169 178 175 154 255 222 198] 
+   //   or 0x376a8c8417299be23938b9644ba922ffd36bbbdd1cdf15719da9b2af9affdec6
+
    const pubKey = ecrecover(nonceHash, v, r, s)
+   // [104 195 68 18 145 186 221 100 156 89 197 34 219 60 124 28 74 241 86 219 81 
+       0 252 0 196 246 79 96 197 29 60 3 28 252 139 19 129 58 97 237 192 165 118 174 
+       182 186 69 1 38 212 194 86 203 103 164 137 3 190 135 111 164 219 210 101] 
+   // or 0x68c3441291badd649c59c522db3c7c1c4af156db5100fc00c4f64f60c51d3c031cfc8b13813a6
+   //    1edc0a576aeb6ba450126d4c256cb67a48903be876fa4dbd265
+
    const addrBuf = pubToAddress(pubKey)
+   // addrBuf = [83 234 239 254 48 93 154 211 143 109 177 4 205 227 212 130 42 96 191 77] 
+   //        or 0x53eaeffe305d9ad38f6db104cde3d4822a60bf4d
+
    const addr = bufferToHex(addrBuf)
    return addr
 ```
