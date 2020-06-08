@@ -96,10 +96,11 @@ Successful response must be returned if user's address is equal to address deriv
    ...
    const nonce = 'signin-0652c409-17ef-4ad6-b580-3faaefcc204d'
    const signature = '0xe0434ea8ff...'
-   const nonceHash = keccak256(rlp.encode(nonce))
-   // nonceHash = [94 17 12 217 227 192 254 107 224 160 204 249 198 10 215 
-   //              80 80 52 201 9 56 92 3 102 27 18 137 255 165 243 224 83] 
-   // or 0x5e110cd9e3c0fe6be0a0ccf9c60ad7505034c909385c03661b1289ffa5f3e053
+
+   const nonceHash = keccak256(keccak256(Buffer.from(nonce, 'utf-8')) //<--- this line has been changed after the node version 0.21.0
+   // nonceHash = [66 67 192 202 176 90 98 74 227 105 104 190 23 230 249 49 
+   //              18 228 90 68 91 187 217 203 235 31 142 216 170 106 51 103] 
+   // or 0x4243c0cab05a624ae36968be17e6f93112e45a445bbbd9cbeb1f8ed8aa6a3367
 
    const {v, r, s} = fromRpcSig(signature)
    // v = 28
