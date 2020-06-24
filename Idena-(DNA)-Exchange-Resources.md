@@ -38,8 +38,8 @@ Experimental mainnet
 August 2019
 
 ### Contact of the development team
-info@idena.io 
-Telegram: @AndrewIdena
+* E-mail: info@idena.io 
+* Telegram: @AndrewIdena
 
 
 ### Project overview
