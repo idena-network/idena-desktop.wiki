@@ -35,9 +35,9 @@ Minimum smart contract stake is calculated as `GasPrice` * `3000000`
 
 ### Smart contract termination
 
-The contract might be terminated according to its internal rules. For instance `OracleVoting` smart contract can be terminated after a termination delay once the public voting is finished. Termination delay is proportional to the amount of coins blocked at the smart contract stake.
+The contract might be terminated according to its internal rules. 
 
-Termination delay = `round( (NetworkSize * Stake) ^ 1/3 )`
+For instance `OracleVoting` smart contract can be terminated after a termination delay once the public voting is finished. Termination delay is proportional to the amount of coins blocked at the smart contract stake. Termination delay, days = `round( (NetworkSize * Stake) ^ 1/3 )`
 
 ## Predefined smart contracts
 
@@ -77,7 +77,7 @@ Currently only predefined smart contracts available to deploy.
 * `txHash`: smart contract transaction hash
 * `Error`: error text
 * `gasCost`: gas cost, iDNA
-* `txFee`: transaction fee, DNA
+* `txFee`: transaction fee, iDNA
 
 ## Idena node RPC
 
