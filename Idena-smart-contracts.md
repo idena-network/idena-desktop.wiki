@@ -83,7 +83,7 @@ Currently only predefined smart contracts available to deploy.
 
 ## Idena node RPC
 
-Smart contract methods have a dynamic list of parameters `args` represented as following array:
+Smart contract methods may have a dynamic list of parameters `args` that is specific to each smart contract:
 ```
 [{"index":0, "format":"hex", "value" : "0x11"}, {"index":1, "format":"uint64", "value" : "11"}...],
 ```
@@ -130,6 +130,30 @@ Method `contract_deploy` creates `DeployTx` transaction to deploy a smart contra
 * `args`: dynamic list of parameters relevant to the specified smart contract
 * `maxFee`: not used for `contract_estimateDeploy`
 
+**Example:**
+```json
+{
+  "method": "contract_estimateDeploy",
+  "params": [
+    {
+      "from": "<address>",
+      "codeHash": "0x01",
+      "amount": 1100,
+      "maxFee": 1,
+      "args": [
+        {
+          "index": 0,
+          "format": "uint64",
+          "value": "0"
+        }
+      ]
+    }
+  ],
+  "id": 1,
+  "key": "<key>"
+}
+```
+
 ### `contract_call` and `contract_estimateCall` methods
 Method `contract_call` creates `CallTx` transaction to call a smart contract's method. Use `contract_estimateCall` method to estimate gas consumption of the `contract_call` transaction.
 
@@ -141,6 +165,38 @@ Method `contract_call` creates `CallTx` transaction to call a smart contract's m
 * `args`: dynamic list of parameters relevant to specified smart contract's method
 * `broadcastBlock`: block number when a postponed transaction should be published by the node
 
+
+**Example:**
+```
+{
+{
+  "method": "contract_estimateCall",
+  "params": [
+    {
+      "from": "<sender address>",
+      "contract": "<smart contract address>",
+      "method": "transfer",
+      "amount": 123,
+      "maxFee": 1,
+      "args": [
+        {
+          "index": 0,
+          "format": "hex",
+          "value": "<address>"
+        },
+        {
+          "index": 1,
+          "format": "dna",
+          "value": "123"
+        }
+      ]
+    }
+  ],
+  "id": 1,
+  "key": "<key>"
+}
+```
+
 ### `contract_terminate` and `contract_estimateTerminate` methods
 Method `contract_terminate` creates `TerminateTx` transaction to terminate the smart contract. Use `contract_estimateTerminate` method to estimates gas consumption of the `contract_terminate` transaction.
 
@@ -150,6 +206,27 @@ Method `contract_terminate` creates `TerminateTx` transaction to terminate the s
 * `contract`: smart contract address
 * `args`: dynamic list of parameters relevant to specified smart contract's method
 
+**Example:**
+```
+{
+  "method": "contract_estimateTerminate",
+  "params": [
+    {
+      "from": "<sender address>",
+      "contract": "<smart contract address>",
+      "maxFee": 1,
+      "args": [
+        {
+          "index": 0,
+          "format": "hex",
+          "value": "123"
+        }
+      ]
+    }
+  ]
+}
+```
+
 ### `contractcontract_readData` method
 
 Returns requested data of the smart contract's state. 
@@ -158,6 +235,18 @@ Returns requested data of the smart contract's state.
 * `contract`: smart contract address
 * `key`: key of the requested data
 * `format`: data format
+
+**Example:**
+```
+{
+  "method": "contract_readData",
+  "params": [
+    "<smart contract address>",
+    "key",
+    "hex"
+  ]
+}
+```
 
 ### `contract_readonlyCall` method
 
@@ -169,12 +258,43 @@ Calls specified smart contract's method without changing the state.
 * `format`: data format
 * `args`: dynamic list of parameters
 
+**Example:**
+```
+{
+  "method": "contract_readonlyCall",
+  "params": [
+    {
+      "contract": "<smart contract address>",
+      "method": "getHash",
+      "format": "hex",
+      "args": [
+        {
+          "index": 0,
+          "format": "hex",
+          "value": "123"
+        }
+      ]
+    }
+  ]
+}
+```
+
 ### `contract_getStake` method
 
 Returns amount of coins blocked at the stake of the smart contract
 
 **Parameters:**
 * `Contract`: smart contract address
+
+**Example:**
+```
+{
+  "method": "contract_getStake",
+  "params": [
+    "<smart contract address>"
+  ]
+}
+```
 
 ### `bcn_txReceipt` method
 
@@ -183,12 +303,33 @@ Returns receipt of the specified transaction
 **Parameters:**
 * `hash`: transaction hash
 
+**Example:**
+```
+{
+  "method": "bcn_txReceipt",
+  "params": [
+    "<transaction hash>"
+  ]
+}
+```
 ### `contract_events` method
 
 Returns the list of events of the specified smart contract
 
 **Parameters:**
 * `contract`: smart contract address
+
+**Example:**
+```
+{
+  "method": "contract_events",
+  "params": [
+    {
+      "contract": "<smart contract address>"
+    }
+  ]
+}
+```
 
 ### `contract_subscribeToEvent` and `contract_unsubscribeFromEvent` methods
 
@@ -197,3 +338,14 @@ Subscribes/unsubscribes from the specified event of the smart contract
 **Parameters:**
 * `contract`: smart contract address
 * `event`: event name
+
+**Example:**
+```
+{
+  "method": "contract_subscribeToEvent",
+  "params": [
+    "<smart contract address>",
+    "<event name>"
+  ]
+}
+```
