@@ -227,7 +227,7 @@ Method `contract_terminate` creates `TerminateTx` transaction to terminate the s
 }
 ```
 
-### `contractcontract_readData` method
+### `contract_readData` method
 
 Returns requested data of the smart contract's state. 
 
