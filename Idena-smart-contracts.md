@@ -137,7 +137,7 @@ Method `contract_call` creates `CallTx` transaction to call a smart contract's m
 * `Method`: smart contract's method to call
 * `Amount`: amount of coins transferred to the smart contract address
 * `Args`: dynamic list of parameters relevant to specified smart contract's method
-* `BroadcastBlock`: block number when a postponed transaction should be published by node
+* `BroadcastBlock`: block number when a postponed transaction should be published by the node
 
 ### `contract_terminate` and `contract_estimateTerminate` methods
 Method `contract_terminate` creates `TerminateTx` transaction to terminate the smart contract. Use `contract_estimateTerminate` method to estimates gas consumption of the `contract_terminate` transaction.
@@ -150,7 +150,7 @@ Method `contract_terminate` creates `TerminateTx` transaction to terminate the s
 
 ### `contractcontract_readData` method
 
-Returns requested data of the smart contract. 
+Returns requested data of the smart contract's state. 
 
 **Parameters:**
 * `Contract`: smart contract address
@@ -159,9 +159,11 @@ Returns requested data of the smart contract.
 
 ### `contract_readonlyCall` method
 
+Calls specified smart contract's method without changing the state. 
+
 **Parameters:**
 * `Contract`: smart contract address
-* `Key`: key of the requested data
+* `Method`: key of the requested data
 * `Format`: data format
 * `Args`: dynamic list of parameters
 
