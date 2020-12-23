@@ -35,6 +35,8 @@ Minimum smart contract stake is calculated as `GasPrice` * `3000000`
 
 ### Smart contract termination
 
+Termination of the smart contract removes all smart contract data from the state. 50% of the stake is burnt. Another 50% of the stake transferred to the creator of the smart contract.
+
 The contract might be terminated according to its internal rules. 
 
 For instance `OracleVoting` smart contract can be terminated after a termination delay once the public voting is finished. Termination delay is proportional to the amount of coins blocked at the smart contract stake. Termination delay, days = `round( (NetworkSize * Stake) ^ 1/3 )`
@@ -122,50 +124,50 @@ curl -X POST --data '{
 Method `contract_deploy` creates `DeployTx` transaction to deploy a smart contract specified by `CodeHash`. Use `contract_estimateDeploy` to estimate gas consumption of the `contract_deploy` transaction.
 
 **Parameters:**
-* `From`: sender address
-* `CodeHash`: predefined smart contract code
-* `Amount`: amount of coins that will be blocked at the smart contract stake
-* `Args`: dynamic list of parameters relevant to the specified smart contract
+* `from`: sender address
+* `codeHash`: predefined smart contract code
+* `amount`: amount of coins that will be blocked at the smart contract stake
+* `args`: dynamic list of parameters relevant to the specified smart contract
 * `maxFee`: not used for `contract_estimateDeploy`
 
 ### `contract_call` and `contract_estimateCall` methods
 Method `contract_call` creates `CallTx` transaction to call a smart contract's method. Use `contract_estimateCall` method to estimate gas consumption of the `contract_call` transaction.
 
 **Parameters:**
-* `From`: sender address
-* `Contract`: smart contract address
-* `Method`: smart contract's method to call
-* `Amount`: amount of coins transferred to the smart contract address
-* `Args`: dynamic list of parameters relevant to specified smart contract's method
-* `BroadcastBlock`: block number when a postponed transaction should be published by the node
+* `from`: sender address
+* `contract`: smart contract address
+* `method`: smart contract's method to call
+* `amount`: amount of coins transferred to the smart contract address
+* `args`: dynamic list of parameters relevant to specified smart contract's method
+* `broadcastBlock`: block number when a postponed transaction should be published by the node
 
 ### `contract_terminate` and `contract_estimateTerminate` methods
 Method `contract_terminate` creates `TerminateTx` transaction to terminate the smart contract. Use `contract_estimateTerminate` method to estimates gas consumption of the `contract_terminate` transaction.
 
 
 **Parameters:**
-* `From`: sender address
-* `Contract`: smart contract address
-* `Args`: dynamic list of parameters relevant to specified smart contract's method
+* `from`: sender address
+* `contract`: smart contract address
+* `args`: dynamic list of parameters relevant to specified smart contract's method
 
 ### `contractcontract_readData` method
 
 Returns requested data of the smart contract's state. 
 
 **Parameters:**
-* `Contract`: smart contract address
-* `Key`: key of the requested data
-* `Format`: data format
+* `contract`: smart contract address
+* `key`: key of the requested data
+* `format`: data format
 
 ### `contract_readonlyCall` method
 
 Calls specified smart contract's method without changing the state. 
 
 **Parameters:**
-* `Contract`: smart contract address
-* `Method`: key of the requested data
-* `Format`: data format
-* `Args`: dynamic list of parameters
+* `contract`: smart contract address
+* `method`: key of the requested data
+* `format`: data format
+* `args`: dynamic list of parameters
 
 ### `contract_getStake` method
 
@@ -179,19 +181,19 @@ Returns amount of coins blocked at the stake of the smart contract
 Returns receipt of the specified transaction
 
 **Parameters:**
-* `Hash`: transaction hash
+* `hash`: transaction hash
 
 ### `contract_events` method
 
 Returns the list of events of the specified smart contract
 
 **Parameters:**
-* `Contract`: smart contract address
+* `contract`: smart contract address
 
 ### `contract_subscribeToEvent` and `contract_unsubscribeFromEvent` methods
 
 Subscribes/unsubscribes from the specified event of the smart contract
 
 **Parameters:**
-* `Contract`: smart contract address
-* `Event`: event name
+* `contract`: smart contract address
+* `event`: event name
