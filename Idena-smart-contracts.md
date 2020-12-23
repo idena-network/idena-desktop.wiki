@@ -17,7 +17,7 @@ User can call an estimation method (see below) to get an expected amount of gas 
 Maximum transaction fee `maxFee` parameter must cover a sum of `txFee` and `gasCost`. 
 
 `GasCost` is calculated as a total amount of gas consumed by the smart contract operations multiplied to the current `GasPrice`.
-`GasPice` is calculated automatically by the protocol as following: `GasPice`= `0.01`/`NetworkSize`.
+`GasPrice` is calculated automatically by the protocol as following: `GasPrice`= `0.01`/`NetworkSize`.
 
 ### Smart contract stake
 
