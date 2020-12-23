@@ -61,6 +61,7 @@ Currently only predefined smart contracts available to deploy.
 ```json
 {
     "contract": "0xa9694569a6efe69f156a9f457bbd2163c78e4ef4",
+    "method": "transfer"
     "success": true,
     "gasUsed": 382,
     "txHash": "0x7d48995a8f6a22e4d060a9471adc22e88e5303bb1129bf6c7a250438f370c5b5",
@@ -70,6 +71,7 @@ Currently only predefined smart contracts available to deploy.
 }
 ```
 * `Contract`: address of the smart contract
+* `Method`: called method of the smart contract
 * `Success`: whether transaction changed the state or not
 * `gasUsed`: amount of gas used
 * `txHash`: smart contract transaction hash
