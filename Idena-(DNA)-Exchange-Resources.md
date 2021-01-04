@@ -5,7 +5,7 @@ Idena Network
 Idena
 
 ### Ticker symbol of the asset
-DNA
+IDNA
 
 ### Decimal
 18 digits
@@ -41,7 +41,6 @@ August 2019
 * E-mail: info@idena.io 
 * Telegram: @AndrewIdena
 
-
 ### Project overview
 Idena is a novel way to formalize people on the blockchain. It does not collect or store personally identifiable information. Idena proves the humanness and uniqueness of its participants by running an AI-hard Turing test at the same time for everyone around the globe.
 The Idena blockchain is driven by proof-of-person consensus: Every node is linked to a cryptoidentity, one single person with equal voting power.
@@ -51,20 +50,8 @@ The Idena blockchain is based on a proof-of-person Sybil control mechanism. Ever
 All validated participants are encouraged to do useful work for the network (hosting their nodes, creating and solving flips, inviting new users, and so on). This resource sharing is rewarded with DNA Coins minting.
 Main utility of the Idena network: decentralized oracles, governance applications, private payments, direct ads, bot-protected media.
 
-
 ### Applications launched on the platform
 More than 10 applications developed by the community: https://idena-apps.org/apps.html
-
-### Product roadmap for the project for the next 6-12 months
-Short-term roadmap for Idena includes the following planned updates:
-- Validation ceremony sharding to extend the 10k mining nodes barrier
-- Idena oracles: validated addresses to vote for offchain events (facts, prices, etc.). Verified events to be used in the prediction markets.
-- Enabling the hard fork activation mechanism based on voting of the validated identities
-
-Mid-term roadmap for Idena includes the following planned updates:
-- Smart-contracts VM
-- Mobile iPhone/Android app to participate in the validation sessions
-- Running decentralized ads curated by Idena oracles
 
 ### Project governance
 Separate governance process is to be established for funds distribution from the foundation wallet for protocol developments initiatives to be voted by the validated identities (voting process is not based on amount of coins, but on the proof-of-unique-human)
@@ -114,9 +101,6 @@ List of community groups: https://idena-apps.org/communities.html
 https://t.me/IdenaAnnouncements
 https://twitter.com/IdenaNetwork
 https://medium.com/idena
-
-### Project traction
-As of 10 Jun’20 the network has 2460 mining nodes, 2650 full listening nodes, 40-50% monthly growth
 
 ### Resources
 * https://idena.io/?view=faq FAQ
