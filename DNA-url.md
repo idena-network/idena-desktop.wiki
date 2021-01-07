@@ -7,17 +7,25 @@ dna://<method>/<version>?<parameters>
 ```
 Currently version `v1` must be used. 
 
-There are two methods supported:
+There are following methods supported:
 1. Sending DNA coins: `send`
-2. Authentication with a client's public key: `signin` 
+2. Open Oracle voting: `vote`
+3. Authentication with a client's public key: `signin` 
 
-## Send DNA coins 
+
+## 1. Send DNA coins 
 URL example for sending DNA coins:
 ```
 dna://send/v1?address=0x01234567891...&amount=123&comment=mycomment
 ```
 
-## Sign-in with Idena
+## 2. Open Oracle voting
+URL example for opening Oracle voting form:
+```
+dna://vote/v1?address=0x01234567891...
+```
+
+## 3. Sign-in with Idena
 URL example for signing in with Idena public address:
 ```
 dna://signin/v1?token=session_token&
