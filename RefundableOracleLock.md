@@ -20,13 +20,76 @@ Default state of the smart contract is `locked`. Once the voting at the referenc
 
 ## Methods
 
-### `deploy` method
+### `contract_deploy` and `contract_estimateDeploy` methods
+
+See static parameters for the methods [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_deploy-and-contract_estimatedeploy-methods). 
+
+Dynamic `args` parameter:
+
+0. `OracleVoting` (hex): referred `OracleVoting` smart contract address.
+0.  `Value` (byte): expected voting result value on the referred `OracleVoting` smart contract (0, 1, 2...)
+0.  `Success address` (hex): destination address for sending the all locked coins if `Value` matches with voting result. Parameter is not mandatory. 
+0.  `Fail address` (hex): destination address for sending the all locked coins if `Value` does not match with voting result. Parameter is not mandatory. 
+
+Example:
 ```
-...
+{
+  "method": "contract_estimateDeploy",
+  "params": [
+    {
+      "from": "<Address>",
+      "codeHash": "0x03",
+      "amount": 1240,
+      "maxFee": 123,
+      "args": [
+        {
+          "index": 0,
+          "format": "hex",
+          "value": "<OracleVoting smart contract address>"
+        },
+        {
+          "index": 1,
+          "format": "byte",
+          "value": "0"
+        },
+        {
+          "index": 2,
+          "format": "hex",
+          "value": "<Address>"
+        },
+        {
+          "index": 3,
+          "format": "hex",
+          "value": "<Address>"
+        }
+      ]
+    }
+  ],
+  "id": 1,
+  "key": "<api key>"
+}
 ```
 ### `deposit` method
+
+See static parameters for the `call` methods [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
+
+Example:
 ```
-...
+{
+  "method": "contract_estimateCall",
+  "params": [
+    {
+      "from": "<Address>",
+      "contract": "<Address>",
+      "method": "push",
+      "amount": 1240,
+      "maxFee": 123,
+      "broadcastBlock": 0
+    }
+  ],
+  "id": 1,
+  "key": "<API key>"
+}
 ```
 
 ### `push` method
