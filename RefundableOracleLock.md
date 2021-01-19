@@ -182,7 +182,8 @@ Example:
   "method": "contract_estimateDeploy",
   "params": [
     {
-      "from": "<Address>",
+      "from": "<Sender address>",
+      "contract": "<Smart contract address>",
       "maxFee": 1,
       "args": [
         {
