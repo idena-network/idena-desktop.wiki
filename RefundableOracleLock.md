@@ -73,6 +73,8 @@ Example:
 
 See static parameters for the `call` methods [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
+
+
 Example:
 ```
 {
