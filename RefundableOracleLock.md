@@ -13,10 +13,12 @@ All money locked on the RefundableOracleLock-loser contract is sent to the addre
 
 ## RefundableOracleLock states
 
-Default state of the smart contract is `locked`. Once the voting at the referenced `OracleVoting` smart contract is finished anyone can call `Push` method which changes the state as follows:
-- `unlocked_success` if the result on the `OracleVoting` smart contract matches the expected `Value` and `Success address` is specified. Coins are sent to the `Success address`.
-- `unlocked_failed` if the result on the `OracleVoting` smart contract does not match the expected `Value` and `Fail address` is specified. Coins are sent to the `Fail address`.
+- `locked`: initial state of the smart contract. 
+- `unlocked_success`: the result on the `OracleVoting` smart contract matches the expected `Value` and `Success address` is specified.
+- `unlocked_failed`: the result on the `OracleVoting` smart contract does not match the expected `Value` and `Fail address` is specified.
 - `unlocked_refund` otherwise.
+
+Only `push` method can change the state of `RefundableOracleLock` smart contract. 
 
 ## Methods
 
@@ -30,6 +32,9 @@ Dynamic `args` parameter:
 0.  `Value` (byte): expected voting result value on the referred `OracleVoting` smart contract (0, 1, 2...)
 0.  `Success address` (hex): destination address for sending the all locked coins if `Value` matches with voting result. Parameter is not mandatory. 
 0.  `Fail address` (hex): destination address for sending the all locked coins if `Value` does not match with voting result. Parameter is not mandatory. 
+0.  `Refund delay` (uint64): the number of blocks delay since the `push` method was called. Determines when `refund` method can be called.
+0.  `Deposit deadline` (uint64): timestamp in seconds. Determines a time until when `deposit` method can be called. 
+0.  `Oracle voting fee` (byte): Determines percentage 0..100 of deposited coins that will be sent to referred `OracleVoting` smart contract when `deposit` method is called.
 
 Example:
 ```
@@ -61,6 +66,21 @@ Example:
           "index": 3,
           "format": "hex",
           "value": "<Address>"
+        },
+        {
+          "index": 4,
+          "format": "uint64",
+          "value": "4320"
+        },
+        {
+          "index": 5,
+          "format": "uint64",
+          "value": "1611063000"
+        },
+        {
+          "index": 6,
+          "format": "byte",
+          "value": "1"
         }
       ]
     }
@@ -71,9 +91,9 @@ Example:
 ```
 ### `deposit` method
 
-See static parameters for the `call` methods [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
+In order to be able to get a refund, users must deposit coins to the smart contract by calling `deposit`. Otherwise coins can not be refunded.
 
-
+See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
 Example:
 ```
@@ -83,9 +103,9 @@ Example:
     {
       "from": "<Address>",
       "contract": "<Address>",
-      "method": "push",
-      "amount": 1240,
-      "maxFee": 123,
+      "method": "deposit",
+      "amount": 1900,
+      "maxFee": 1,
       "broadcastBlock": 0
     }
   ],
@@ -95,19 +115,87 @@ Example:
 ```
 
 ### `push` method
+
+
+When the voting result becomes known in the referred `OracleVoting` smart contract, then the `push` method can be be called. Otherwise error will be returned. The `push` method can be called by anyone.
+
+The `push` method changes initial state of the smart contract `locked` to:
+- `unlocked_success` if the result on the `OracleVoting` smart contract matches the expected `Value` and `Success address` is specified. Coins are sent to the `Success address` automatically.
+- `unlocked_failed` if the result on the `OracleVoting` smart contract does not match the expected `Value` and `Fail address` is specified. Coins are sent to the `Fail address` automatically.
+- `unlocked_refund` otherwise. Method `refund` can be called afterwards. 
+
+
+See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
+
+
 ```
-...
+{
+  "method": "contract_estimateCall",
+  "params": [
+    {
+      "from": "<Address>",
+      "contract": "<Address>",
+      "method": "push",
+      "maxFee": 1
+    }
+  ],
+  "id": 1,
+  "key": "<API key>"
+}
 ```
 
 ### `refund` method
+
+The `refund` method can be called only when the state of the smart contract is `unlocked_refund` and `Refund delay` is expired. Otherwise error will be returned. 
+The `refund` method can be called by anyone.
+
+See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
+
+
 ```
-...
+{
+  "method": "contract_estimateCall",
+  "params": [
+    {
+      "from": "<Address>",
+      "contract": "<Address>",
+      "method": "refund",
+      "maxFee": 1
+    }
+  ],
+  "id": 1,
+  "key": "<API key>"
+}
 ```
 
 ### `terminate` method
-```
-...
-```
 
+See static parameters for the methods [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_terminate-and-contract_estimateterminate-methods). 
+
+Dynamic `args` parameter:
+
+0. `Destination address` (hex): determines address where 50% of the staked coins will be transferred.
+
+Example:
+```
+{
+  "method": "contract_estimateDeploy",
+  "params": [
+    {
+      "from": "<Address>",
+      "maxFee": 1,
+      "args": [
+        {
+          "index": 0,
+          "format": "hex",
+          "value": "<Destination address>"
+        }
+      ]
+    }
+  ],
+  "id": 1,
+  "key": "<api key>"
+}
+```
 
 
