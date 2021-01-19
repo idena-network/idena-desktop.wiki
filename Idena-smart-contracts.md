@@ -219,7 +219,7 @@ Method `contract_terminate` creates `TerminateTx` transaction to terminate the s
         {
           "index": 0,
           "format": "hex",
-          "value": "123"
+          "value": "<Destination address>"
         }
       ]
     }
