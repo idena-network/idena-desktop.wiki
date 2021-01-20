@@ -4,7 +4,7 @@ The smart contract blocks `iDNA` deposited by multiple users until a decision is
 
 
 ## Use case 1
-The contractor promises to complete the work by a certain deadline. The community is ready to fund the work. An oracle voting is created so that oracles at some point in the future confirm whether the work is done. Community members fund the work by depositing money from different wallets to `RefundableOracleLock`. If the result of the oracle voting confirms that the work is done, the money is transferred to the contractor. Otherwise, all contributors get a refund.
+The contractor promises to complete the work by a certain deadline. The community is ready to fund the work. An oracle voting is created so that oracles at some point in the future confirm whether the work is done.  Community members fund the work by depositing money from various wallets to `RefundableOracleLock`. If the result of the oracle voting confirms that the work is done, the money is transferred to the contractor. Otherwise, all contributors get a refund.
 ![usecase1](https://user-images.githubusercontent.com/47352542/105148718-839d3380-5b24-11eb-8ddc-f1f54a0bc21d.png)
 
 
