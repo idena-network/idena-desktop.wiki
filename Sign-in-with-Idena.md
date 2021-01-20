@@ -36,7 +36,7 @@ See example `POST /authenticate` method below.
 
 5. `favicon_url`: specifies custom url for the icon displayed for user in the Idena app (optional parameter).
 
-**Method `POST /start-session`**
+**`POST /start-session` method**
 
 Request body example:
 ```
@@ -64,7 +64,7 @@ Fail response example:
 }
 ```
 
-**Method `POST /authenticate`**
+**`POST /authenticate` method**
 
 Request body example:
 ```
@@ -150,7 +150,8 @@ Fail response example:
 
 These methods are not used for the Idena authentication protocol. 
 
-**Method `GET /get-account`**
+**`GET /get-account` method**
+
 Request example:
 
 ```
@@ -172,7 +173,8 @@ Fail response example:
   "error": "This is a error message"
 }
 ```
-**Method `POST /logout`**
+**`POST /logout` method**
+
 Request body example:
 ```
 {
