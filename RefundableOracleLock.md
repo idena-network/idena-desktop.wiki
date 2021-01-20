@@ -32,13 +32,13 @@ See static parameters for the methods [here](https://github.com/idena-network/id
 
 Dynamic `args` parameter:
 
-0. `OracleVoting` (hex): referred `OracleVoting` smart contract address.
+0. `OracleVoting` (hex): the referred `OracleVoting` smart contract address.
 0.  `Value` (byte): expected voting result value on the referred `OracleVoting` smart contract (0, 1, 2...)
-0.  `Success address` (hex): destination address for sending the all locked coins if `Value` matches with voting result. Parameter is not mandatory. 
-0.  `Fail address` (hex): destination address for sending the all locked coins if `Value` does not match with voting result. Parameter is not mandatory. 
-0.  `Refund delay` (uint64): the number of blocks delay since the `push` method was called. Determines when `refund` method can be called.
-0.  `Deposit deadline` (uint64): timestamp in seconds. Determines a time until when `deposit` method can be called. 
-0.  `Oracle voting fee` (byte): Determines percentage 0..100 of deposited coins that will be sent to referred `OracleVoting` smart contract when `deposit` method is called.
+0.  `Success address` (hex): the destination address for sending the all the locked coins if `Value` matches the voting result. The parameter is not mandatory. 
+0.  `Fail address` (hex): the destination address for sending the all locked coins if `Value` does not match the voting result. The parameter is not mandatory. 
+0.  `Refund delay` (uint64): the number of blocks delay since the `push` method was called. Determines when the `refund` method can be called.
+0.  `Deposit deadline` (uint64): timestamp in seconds. Determines the time until when the `deposit` method can be called. 
+0.  `Oracle voting fee` (byte): Determines percentage 0..100 of deposited coins that will be sent to the referred `OracleVoting` smart contract when the `deposit` method is called.
 
 Example:
 ```
