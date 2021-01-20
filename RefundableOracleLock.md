@@ -91,14 +91,19 @@ Example:
 ```
 ### `deposit` method
 
-In order to be able to get a refund, users must deposit coins to the smart contract by calling `deposit`. Otherwise coins can not be refunded.
+In order to be able to get a refunds, users must deposit their coins to the smart contract address by calling `deposit` method. Otherwise coins can not be refunded.
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
+
+The `amount` transferred in the transaction calling `deposit` method will be recorded in the smart contract for the sender address. Sender can call `deposit` method multiple times. The total sum of the deposited amount will be recorded. 
+
+A percentage of the deposited coins are automatically sent to the referred `OracleVoting` smart contract address according to the `Oracle voting fee` parameter specified for the `RefundableOracleLock` smart contract. 
+
 
 Example:
 ```
 {
-  "method": "contract_estimateCall",
+  "method": "contract_call",
   "params": [
     {
       "from": "<Address>",
@@ -116,7 +121,6 @@ Example:
 
 ### `push` method
 
-
 When the voting result becomes known in the referred `OracleVoting` smart contract, then the `push` method can be be called. Otherwise error will be returned. The `push` method can be called by anyone.
 
 The `push` method changes initial state of the smart contract `locked` to:
@@ -124,9 +128,7 @@ The `push` method changes initial state of the smart contract `locked` to:
 - `unlocked_failed` if the result on the `OracleVoting` smart contract does not match the expected `Value` and `Fail address` is specified. Coins are sent to the `Fail address` automatically.
 - `unlocked_refund` otherwise. Method `refund` can be called afterwards. 
 
-
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
-
 
 ```
 {
@@ -146,11 +148,11 @@ See static parameters for the `call` method [here](https://github.com/idena-netw
 
 ### `refund` method
 
-The `refund` method can be called only when the state of the smart contract is `unlocked_refund` and `Refund delay` is expired. Otherwise error will be returned. 
-The `refund` method can be called by anyone.
+The `refund` method can be called only when the state of the smart contract is `unlocked_refund` and `Refund delay` is expired. Otherwise error will be returned. The `refund` method can be called by anyone.
+
+All coins deposited at the `RefundableOracleLock` smart contract are distributed to all addresses who called `deposit` method proportionally to total amount deposited by each address. 
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
-
 
 ```
 {
