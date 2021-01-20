@@ -17,12 +17,12 @@ All money locked on the RefundableOracleLock-loser contract is sent to the addre
 
 ## RefundableOracleLock states
 
-- `locked`: initial state of the smart contract. 
+- `locked`: the initial state of the smart contract. 
 - `unlocked_success`: the result on the `OracleVoting` smart contract matches the expected `Value` and `Success address` is specified.
 - `unlocked_failed`: the result on the `OracleVoting` smart contract does not match the expected `Value` and `Fail address` is specified.
-- `unlocked_refund` otherwise.
+- `unlocked_refund` all other cases.
 
-Only `push` method can change the state of `RefundableOracleLock` smart contract. 
+Only the `push` method can change the state of the `RefundableOracleLock` smart contract. 
 
 ## Methods
 
