@@ -1,18 +1,18 @@
 # Sign-in with Idena
 
-Sign-in with Idena function can be used on your website to check whether a user has no multiple accounts. Idena app pops up automatically when user clicks `dna://signin/...` link (see more about [Idena app URL scheme](https://github.com/idena-network/idena-desktop/wiki/DNA-url)). The following dialog appears:
+The sign-in with Idena function can be used on your website to check whether a user has multiple accounts. The Idena app pops up automatically when the user clicks `dna://signin/...` link (see more about [Idena app URL scheme](https://github.com/idena-network/idena-desktop/wiki/DNA-url)). The following dialog appears:
 
 ![image](https://user-images.githubusercontent.com/47352542/105166500-5444f180-5b39-11eb-9292-c4a65c9610be.png)
 
-When user clicks `Confirm` button specific endpoints (`nonce_endpoint` and `authentication_endpoint`) will be called on your server and the `callback_url` will be opened in the user's browser:
+When the user clicks the `Confirm` button specific endpoints (`nonce_endpoint` and `authentication_endpoint`) will be called on your server and the `callback_url` will be opened in the user's browser:
 
 ![image](https://user-images.githubusercontent.com/47352542/105168390-e51ccc80-5b3b-11eb-903c-b78399ae3052.png)
 
-As a result your user's Idena address will be known for your server. You can check and the validation `state` of the user's address using [API](http://api.idena.io/api/swagger/index.html#/Identity/Identity) or Idena node RPC to grant privileges for the user on your website.
+As a result your user's Idena address will be known to your server. You can check the validation `state` of the user's address using the [API](http://api.idena.io/api/swagger/index.html#/Identity/Identity) or the Idena node RPC to grant privileges to the user on your website.
 
 ## `signin` app URL example
 
-URL example for signing in with Idena public address:
+URL example for signing in with the Idena public address:
 ```
 dna://signin/v1?token=session_token&
             callback_url=https%3A%2F%2Fmywebsite.com&
@@ -148,7 +148,7 @@ Fail response example:
 
 ### Additional methods
 
-These method are not used for the Idena authentication protocol. 
+These methods are not used for the Idena authentication protocol. 
 
 **Method `GET /get-account`**
 Request example:
