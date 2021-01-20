@@ -95,11 +95,11 @@ Example:
 ```
 ### `deposit` method
 
-In order to be able to get a refunds, users must deposit their coins to the smart contract address by calling `deposit` method. Otherwise coins cannot be refunded.
+In order to be able to get a refund, users must deposit their coins to the smart contract address by calling the `deposit` method. Otherwise coins cannot be refunded.
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
-The `amount` transferred in the transaction calling `deposit` method will be recorded in the smart contract for the sender address. Sender can call `deposit` method multiple times. The total sum of the deposited amount will be recorded. 
+The `amount` transferred in the transaction calling `deposit` method will be recorded in the smart contract for the corresponding sender's address. The sender can call the `deposit` method multiple times. The total sum of the deposited amount will be recorded for the sender's address. 
 
 A percentage of the deposited coins are automatically sent to the referred `OracleVoting` smart contract address according to the `Oracle voting fee` parameter specified for the `RefundableOracleLock` smart contract. 
 
@@ -130,7 +130,7 @@ When the voting result becomes known in the referred `OracleVoting` smart contra
 The `push` method changes initial state of the smart contract `locked` to:
 - `unlocked_success` if the result on the `OracleVoting` smart contract matches the expected `Value` and `Success address` is specified. Coins are sent to the `Success address` automatically.
 - `unlocked_failed` if the result on the `OracleVoting` smart contract does not match the expected `Value` and `Fail address` is specified. Coins are sent to the `Fail address` automatically.
-- `unlocked_refund` otherwise. Method `refund` can be called afterwards. 
+- `unlocked_refund` all the other cases. The method `refund` can be called afterwards. 
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
