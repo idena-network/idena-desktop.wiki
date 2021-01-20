@@ -5,10 +5,14 @@ The smart contract blocks `iDNA` deposited by multiple users until a decision is
 
 ## Use case 1
 The contractor promises to complete the work by a certain deadline. The community is ready to fund the work. An oracle voting is created so that oracles at some point in the future confirm whether the work is done. Community members fund the work by depositing money from different wallets to `RefundableOracleLock`. If the result of the oracle voting confirms that the work is done, the money is transferred to the contractor. Otherwise, all contributors get a refund.
+![usecase1](https://user-images.githubusercontent.com/47352542/105148718-839d3380-5b24-11eb-8ddc-f1f54a0bc21d.png)
+
 
 ## Use case 2 (prediction market)
 An oracle voting is created so that oracles at some point in the future confirm the occurrence or non-occurrence of the event. Bets on the occurrence or non-occurrence of the event are locked on two linked RefundableOracleLock contracts. According to the results of the oracle voting, one of the two contracts will be the RefundableOracleLock-winner and the other will be the RefundableOracleLock-loser.
 All money locked on the RefundableOracleLock-loser contract is sent to the address of the RefundableOracleLock-winner contract. After that, the money from the RefundableOracleLock-winner is returned to the winning users in the form of a refund in proportion to the bets made.
+
+![usecase1](https://user-images.githubusercontent.com/47352542/105148741-89931480-5b24-11eb-9f0e-a2bb1986fa61.png)
 
 
 ## RefundableOracleLock states
@@ -39,7 +43,7 @@ Dynamic `args` parameter:
 Example:
 ```
 {
-  "method": "contract_estimateDeploy",
+  "method": "contract_deploy",
   "params": [
     {
       "from": "<Address>",
@@ -91,7 +95,7 @@ Example:
 ```
 ### `deposit` method
 
-In order to be able to get a refunds, users must deposit their coins to the smart contract address by calling `deposit` method. Otherwise coins can not be refunded.
+In order to be able to get a refunds, users must deposit their coins to the smart contract address by calling `deposit` method. Otherwise coins cannot be refunded.
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
@@ -132,7 +136,7 @@ See static parameters for the `call` method [here](https://github.com/idena-netw
 
 ```
 {
-  "method": "contract_estimateCall",
+  "method": "contract_call",
   "params": [
     {
       "from": "<Address>",
@@ -156,7 +160,7 @@ See static parameters for the `call` method [here](https://github.com/idena-netw
 
 ```
 {
-  "method": "contract_estimateCall",
+  "method": "contract_call",
   "params": [
     {
       "from": "<Address>",
@@ -181,7 +185,7 @@ Dynamic `args` parameter:
 Example:
 ```
 {
-  "method": "contract_estimateDeploy",
+  "method": "contract_terminate",
   "params": [
     {
       "from": "<Sender address>",
