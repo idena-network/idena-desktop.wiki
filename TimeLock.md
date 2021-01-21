@@ -42,6 +42,10 @@ Once a newly mined block has a timestamp greater than the specified time, the `t
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
+Dynamic `args` parameter:
+
+0. `Destination` (hex): the destination address for sending the the locked coins. The parameter is mandatory.
+
 ```
 {
   "method": "contract_call",
