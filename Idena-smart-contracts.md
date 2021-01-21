@@ -14,14 +14,17 @@ User can call an estimation method (see below) to get an expected amount of gas 
   }
 ```
 
-Maximum transaction fee `maxFee` parameter must cover a sum of `txFee` and `gasCost`. 
+Maximum transaction fee `maxFee` parameter must cover a sum of `txFee`+`gasCost`. 
 
 `GasCost` is calculated as a total amount of gas consumed by the smart contract operations multiplied to the current `GasPrice`.
+
+### GasPrice
+
 `GasPrice` is calculated automatically by the protocol as following: `GasPrice`= `0.01`/`NetworkSize`.
 
 ### Smart contract stake
 
-In order to deploy a new Idena smart contract stake must be locked. User has the `Amount` parameter when `DeployTx` transaction is called. If the specified amount is less than a minimum stake then error message will be returned.
+In order to deploy a new Idena smart contract stake must be locked. User has to specify the `Amount` parameter when `DeployTx` transaction is called. If the specified amount is less than a minimum stake then error message will be returned.
 
 ```json
   "error": {
