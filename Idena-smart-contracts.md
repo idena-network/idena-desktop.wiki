@@ -46,7 +46,7 @@ For instance `OracleVoting` smart contract can be terminated after a termination
 Currently only predefined smart contracts available to deploy. 
 `CodeHash` represents the algorithm of a predefined smart contract:
 
-* `0x01`: TimeLock
+* `0x01`: [TimeLock](https://github.com/idena-network/idena-desktop/wiki/TimeLock)
 * `0x02`: OracleVoting 
 * `0x03`: [OracleLock](https://github.com/idena-network/idena-desktop/wiki/OracleLock)
 * `0x04`: [RefundableOracleLock](https://github.com/idena-network/idena-desktop/wiki/RefundableOracleLock)
