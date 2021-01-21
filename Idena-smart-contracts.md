@@ -4,8 +4,8 @@ _Note: Currently only predefined smart contracts available (see below)._
 
 ### Gas and Transaction fee
 
-In addition to normal transaction fee a gas consumption has to be paid when a smart contract is called. 
-User can call an estimation method (see below) to get an expected amount of gas that will be consumed by the smart contract.
+In addition to transaction fee per byte a gas consumption has to be paid when a smart contract is called. 
+You call an estimation method (see below) to get an expected amount of gas that will be consumed by the smart contract.
 
 ```json
  "result": {    
