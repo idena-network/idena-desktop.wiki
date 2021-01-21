@@ -47,7 +47,7 @@ Currently only predefined smart contracts available to deploy.
 `CodeHash` represents the algorithm of a predefined smart contract:
 
 * `0x01`: [TimeLock](https://github.com/idena-network/idena-desktop/wiki/TimeLock)
-* `0x02`: OracleVoting 
+* `0x02`: OracleVoting (integrated into Idena app)
 * `0x03`: [OracleLock](https://github.com/idena-network/idena-desktop/wiki/OracleLock)
 * `0x04`: [RefundableOracleLock](https://github.com/idena-network/idena-desktop/wiki/RefundableOracleLock)
 * `0x05`: [Multisig](https://github.com/idena-network/idena-desktop/wiki/Multisig)
