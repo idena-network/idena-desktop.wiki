@@ -1,6 +1,6 @@
 # `RefundableOracleLock` smart contract
 
-The smart contract blocks `iDNA` deposited by multiple users until a decision is made by oracles. It works similarly to `OracleLock`: if the voting result matches the expected value, coins are transferred to address A (if specified), otherwise to address B (if specified). However, a refund is provided to all users if the destination address A or B is not specified or oracle voting fails to reach a consensus. The amount of the refund is equal to the initial deposit or proportional to the initial deposit if the `RefundableOracleLock` address has been funded additionally.
+The smart contract blocks `iDNA` deposited by multiple users until a decision is made by oracles. It works similarly to [`OracleLock`](https://github.com/idena-network/idena-desktop/wiki/OracleLock): if the voting result matches the expected value, coins are transferred to address A (if specified), otherwise to address B (if specified). However, a refund is provided to all users if the destination address A or B is not specified or oracle voting fails to reach a consensus. The amount of the refund is equal to the initial deposit or proportional to the initial deposit if the `RefundableOracleLock` address has been funded additionally.
 
 
 ## Use case 1
