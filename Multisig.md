@@ -1,0 +1,192 @@
+# `Multisig` M-of-N smart contract
+
+A multisignature smart contract address with specified M and N locks coins. In order to send the coins from the `Multisig` smart contract address, M specific participants out of N have to provide their signatures.
+
+## Methods
+
+### `contract_deploy` and `contract_estimateDeploy` methods
+
+See static parameters for the methods [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_deploy-and-contract_estimatedeploy-methods). The `amount` parameter specifies the amount of locked coins. Coins transferred to the deployed smart contract address will be locked as well.
+
+Dynamic `args` parameter:
+
+0. `Max votes` (byte): Determines the total number of participants controlling the smart contract. The value must be between the interval `1..32`
+0. `Min votes` (byte): Determines the minimum number of participants required to unlock the coins. The value must be between the interval `1..Max votes`
+
+Example:
+```
+{
+  "method": "contract_deploy",
+  "params": [
+    {
+      "from": "<Address>",
+      "amount": 100,
+      "codeHash": "0x03",
+      "maxFee": 123,
+      "args": [
+        {
+          "index": 0,
+          "format": "byte",
+          "value": "10"
+        },
+        {
+          "index": 1,
+          "format": "byte",
+          "value": "5"
+        }
+      ]
+    }
+  ],
+  "id": 1,
+  "key": "<api key>"
+}
+```
+
+### `add` method
+
+The `add` method adds the voter's address that can vote for the transfers to unlock the coins. The `add` method can be called only by the smart contract owner. 
+
+See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
+
+Dynamic `args` parameter:
+
+0. `Address` (hex): the voters address for sending the the locked coins. The parameter is mandatory.
+
+```
+{
+  "method": "contract_call",
+  "params": [
+    {
+      "from": "<Address>",
+      "contract": "<Address>",
+      "method": "add",
+      "maxFee": 1,
+      "args": [
+        {
+          "index": 0,
+          "format": "hex",
+          "value": "<Address>"
+        }
+      ]
+    }
+  ],
+  "id": 1,
+  "key": "<API key>"
+}
+```
+
+
+
+
+### `send` method
+
+The `send` method can be called only by the voter's address. The `send` method doesn't physically send the coins. When the `send` method is called by a voter it means that the voter agrees to unlock specific amount of coins to the specified address.  
+
+See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
+
+Dynamic `args` parameter:
+
+0. `Destination` (hex): the destination address for sending the the locked coins. The parameter is mandatory.
+0. `Amount` (dna): amount of coins to transfer. The parameter is mandatory.
+
+```
+{
+  "method": "contract_call",
+  "params": [
+    {
+      "from": "<Address>",
+      "contract": "<Address>",
+      "method": "send",
+      "maxFee": 1,
+      "args": [
+        {
+          "index": 0,
+          "format": "hex",
+          "value": "<Address>"
+        },
+        {
+          "index": 0,
+          "format": "dna",
+          "value": "100"
+        }
+      ]
+    }
+  ],
+  "id": 1,
+  "key": "<API key>"
+}
+```
+
+### `push` method
+
+The `push` method can be called only if there are sufficient votes collected for transferring the specified amount of coins to the specified address. The `push` method can be called by anyone.
+
+See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
+
+Dynamic `args` parameter:
+
+0. `Destination` (hex): the destination address for sending the the locked coins. The parameter is mandatory.
+0. `Amount` (dna): amount of coins to transfer. The parameter is mandatory.
+
+```
+{
+  "method": "contract_call",
+  "params": [
+    {
+      "from": "<Address>",
+      "contract": "<Address>",
+      "method": "push",
+      "maxFee": 1,
+      "args": [
+        {
+          "index": 0,
+          "format": "hex",
+          "value": "<Address>"
+        },
+        {
+          "index": 0,
+          "format": "dna",
+          "value": "100"
+        }
+      ]
+    }
+  ],
+  "id": 1,
+  "key": "<API key>"
+}
+```
+
+
+### `terminate` method
+
+See static parameters for the `terminate` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_terminate-and-contract_estimateterminate-methods). 
+
+Dynamic `args` parameter:
+
+0. `Destination address` (hex): determines address where 50% of the staked coins will be transferred.
+
+Example:
+```
+{
+  "method": "contract_terminate",
+  "params": [
+    {
+      "from": "<Sender address>",
+      "contract": "<Smart contract address>",
+      "maxFee": 1,
+      "args": [
+        {
+          "index": 0,
+          "format": "hex",
+          "value": "<Destination address>"
+        }
+      ]
+    }
+  ],
+  "id": 1,
+  "key": "<api key>"
+}
+```
+
+
+
