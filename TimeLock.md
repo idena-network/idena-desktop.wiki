@@ -1,6 +1,6 @@
 # `TimeLock` smart contract
 
-The `TimeLock` smart contract locks coins on the smart contract address until the specified time. Once a newly mined block has a timestamp greater than the specified time, the coins can be transferred to any address specified by the owner.
+The `TimeLock` smart contract locks coins on the smart contract address until specified time. Once a newly mined block has a timestamp greater than that time, the coins can be transferred to any address specified by the owner.
 
 ## Methods
 
