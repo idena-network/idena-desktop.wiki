@@ -4,3 +4,4 @@
   * [TimeLock](https://github.com/idena-network/idena-desktop/wiki/TimeLock)
   * [OracleLock](https://github.com/idena-network/idena-desktop/wiki/OracleLock)
   * [RefundableOracleLock](https://github.com/idena-network/idena-desktop/wiki/RefundableOracleLock)
+  * [Multisig M-of-N](https://github.com/idena-network/idena-desktop/wiki/Multisig)
