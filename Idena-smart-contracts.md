@@ -50,7 +50,7 @@ Currently only predefined smart contracts available to deploy.
 * `0x02`: OracleVoting 
 * `0x03`: [OracleLock](https://github.com/idena-network/idena-desktop/wiki/OracleLock)
 * `0x04`: [RefundableOracleLock](https://github.com/idena-network/idena-desktop/wiki/RefundableOracleLock)
-* `0x05`: Multisig
+* `0x05`: [Multisig](https://github.com/idena-network/idena-desktop/wiki/Multisig)
 
 ### Smart contracts transactions
 * `DeployTx`: Create smart contract
