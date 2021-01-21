@@ -5,15 +5,15 @@ The smart contract blocks `iDNA` deposited by multiple users until a decision is
 
 ## Use case 1
 The contractor promises to complete the work by a certain deadline. The community is ready to fund the work. An oracle voting is created so that oracles at some point in the future confirm whether the work is done.  Community members fund the work by depositing money from various wallets to `RefundableOracleLock`. If the result of the oracle voting confirms that the work is done, the money is transferred to the contractor. Otherwise, all contributors get a refund.
-![usecase1](https://user-images.githubusercontent.com/47352542/105148718-839d3380-5b24-11eb-8ddc-f1f54a0bc21d.png)
+
+![image](https://user-images.githubusercontent.com/47352542/105392446-06191680-5c3d-11eb-9759-047e6e2da710.png)
 
 
 ## Use case 2 (prediction market)
 An oracle voting is created so that oracles at some point in the future confirm the occurrence or non-occurrence of the event. Bets on the occurrence or non-occurrence of the event are locked on two linked RefundableOracleLock contracts. According to the results of the oracle voting, one of the two contracts will be the RefundableOracleLock-winner and the other will be the RefundableOracleLock-loser.
 All money locked on the RefundableOracleLock-loser contract is sent to the address of the RefundableOracleLock-winner contract. After that, the money from the RefundableOracleLock-winner is returned to the winning users in the form of a refund in proportion to the bets made.
 
-![usecase1](https://user-images.githubusercontent.com/47352542/105148741-89931480-5b24-11eb-9f0e-a2bb1986fa61.png)
-
+![image](https://user-images.githubusercontent.com/47352542/105392562-28129900-5c3d-11eb-85c0-402829951a2d.png)
 
 ## RefundableOracleLock states
 
