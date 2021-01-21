@@ -83,18 +83,25 @@ Currently only predefined smart contracts available to deploy.
 
 ### Smart contract address
 
-If you need to know beforehand the address of the smart contract that will be deployed use `GetContractAddress` method
-
+You can calculate the address of the smart contract before it will be deployed as following:
 * `address`: sender address 
 * `epoch`: epoch when the smart contract will be deployed
 * `nonce`: nonce of the deploy transaction
 
-Example:
 ```
+...
+```
+
+
+Example:
+```json
 {
-  "address": "<Address>",
+  "address": "0x6f73b00d873fc21c4ca2f44bfb20653768dbd48e",
   "epoch": "1",
   "nonce": "2"
+}
+{
+  "address": "0x39bd250ac33f24b32af705617c0b46ead3c8f7c5"
 }
 ```
 
