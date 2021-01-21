@@ -1,1 +1,1 @@
-Welcome to the idena-desktop wiki!
+Welcome to the Idena wiki!
