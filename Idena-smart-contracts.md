@@ -81,11 +81,39 @@ Currently only predefined smart contracts available to deploy.
 * `gasCost`: gas cost, iDNA
 * `txFee`: transaction fee, iDNA
 
+### Smart contract address
+
+If you need to know beforehand the address of the smart contract that will be deployed use `GetContractAddress` method
+
+* `address`: sender address 
+* `epoch`: epoch when the smart contract will be deployed
+* `nonce`: nonce of the deploy transaction
+
+Example:
+```
+{
+  "address": "<Address>",
+  "epoch": "1",
+  "nonce": "2"
+}
+```
+
 ## Idena node RPC
 
 Smart contract methods may have a dynamic list of parameters `args` that is specific to each smart contract:
 ```
-[{"index":0, "format":"hex", "value" : "0x11"}, {"index":1, "format":"uint64", "value" : "11"}...],
+[
+  {
+    "index": 0, 
+    "format": "hex", 
+    "value" : "0x11"
+  }, 
+  {
+    "index": 1, 
+    "format": "uint64", 
+    "value" : "11"
+  }
+]
 ```
 * `Index`: index of parameter
 * `Format`: format of parameter `byte`, `uint64`, `string`, `bigint`, `hex` (default), `dna` (float representation). 
