@@ -20,19 +20,19 @@ In order to deploy several smart contracts having recursive references to each o
 ## Smart contract data
 The following smart contract data can be read using the [`contract_readData`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_readdata-method) method:
 
-* `oracleVoting` (hex) 
-* `value` (byte) 
-* `successAddr` (hex) 
-* `failAddr` (hex)
-* `refundDelay` (uint64) 
-* `depositDeadline` (hex)
-* `factEvidenceFee` (byte)
-* `state` (byte): Determines the state of the smart contract. Only the `push` method can change the state of the `RefundableOracleLock` smart contract. 
+* `oracleVoting` (hex): oracle voting smart contract address.
+* `value` (byte): expected voting result at the `oracleVoting` smart contract address
+* `successAddr` (hex): the destination address for sending the all the locked coins if `value` matches the voting result.
+* `failAddr` (hex): the destination address for sending the all locked coins if `Value` does not match the voting result.
+* `refundDelay` (uint64): the number of blocks delay since the `push` method was called. Determines when the `refund` method can be called.
+* `depositDeadline` (hex): timestamp in seconds. Determines the time until when the `deposit` method can be called. 
+* `factEvidenceFee` (byte): determines percentage 0..100 of deposited coins that will be sent to the referred `OracleVoting` smart contract when the `deposit` method is called.
+* `state` (byte): the state of the smart contract (only the `push` method can change the state): 
   * `1` - `locked`: the initial state of the smart contract. 
   * `2` - `unlocked_success`: the result on the `OracleVoting` smart contract matches the expected `Value` and the `Success address` is specified.
   * `3` - `unlocked_fail`: the result on the `OracleVoting` smart contract does not match the expected `Value` and the `Fail address` is specified.
   * `4` - `unlocked_refund` all other cases. 
-* `sum` (dna) 
+* `sum` (dna): total sum of deposited coins
 
 ## Methods
 
