@@ -2,6 +2,15 @@
 
 A multisignature smart contract address with specified M and N locks coins. In order to send the coins from the `Multisig` smart contract address, M specific participants out of N have to provide their signatures.
 
+## Smart contract data
+The following smart contract data can be read using the [`contract_readData`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_readdata-method) method:
+
+`maxVotes` (byte)
+`minVotes` (byte)
+`state` (byte)
+`count` (byte)
+`owner` (hex)
+
 ## Methods
 
 ### `contract_deploy` and `contract_estimateDeploy` methods
