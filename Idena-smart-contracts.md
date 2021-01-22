@@ -86,15 +86,19 @@ Currently only predefined smart contracts available to deploy.
 
 ### Smart contract address
 
-You can calculate the address of the smart contract before it will be deployed as following:
-* `address`: sender address 
+You can calculate the address of the smart contract before it will be deployed as [following](https://github.com/idena-network/idena-rpc/blob/master/src/Components/Contracts.js#L315):
+
+```js
+      const addr = toBuffer(hexToUint8Array(state.address));
+      const epoch = int16ToBuffer(parseInt(state.epoch));
+      const nonce = int32ToBuffer(parseInt(state.nonce));
+      const res = [...addr, ...epoch, ...nonce];
+      const hash = sha3.keccak_256.array(res);
+      response.address = toHexString(hash.slice(hash.length - 20), true);
+```
+* `addr`: sender address 
 * `epoch`: epoch when the smart contract will be deployed
 * `nonce`: nonce of the deploy transaction
-
-```
-...
-```
-
 
 Example:
 ```json
