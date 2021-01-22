@@ -2,6 +2,13 @@
 
 The `TimeLock` smart contract locks coins on the smart contract address until the specified time. Once a newly mined block has a timestamp greater than that time, the coins can be transferred to any address specified by the owner.
 
+
+## Smart contract data
+The following smart contract data can be read using the [`contract_readData`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_readdata-method) method:
+
+* `timestamp` (uint64)
+* `owner` (hex)
+
 ## Methods
 
 ### `contract_deploy` and `contract_estimateDeploy` methods
@@ -10,7 +17,7 @@ See static parameters for the methods [here](https://github.com/idena-network/id
 
 Dynamic `args` parameter:
 
-0. `UnlockTime` (uint64): timestamp in seconds. Determines the time after which the `transfer` method can be called.
+0. `timeStamp` (uint64): unlock time in seconds. Determines the time after which the `transfer` method can be called.
 
 Example:
 ```
