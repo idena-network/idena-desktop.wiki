@@ -75,7 +75,7 @@ See static parameters for the `terminate` method [here](https://github.com/idena
 
 Dynamic `args` parameter:
 
-0. `Destination address` (hex): determines address where 50% of the staked coins will be transferred.
+0. `Destination address` (hex): determines address to which 50% of the staked coins will be transferred.
 
 Example:
 ```
