@@ -24,7 +24,7 @@ Only the `checkOracleVoting` method can change the state of the `OracleLock` sma
 ## Smart contract data
 The following smart contract data can be read using the [`contract_readData`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_readdata-method) method:
 
-* `oracleVotingAddr` (hex), 
+* `oracleVotingAddr` (hex)
 * `value` (byte) 
 * `successAddr` (hex) 
 * `failAddr` (hex)
