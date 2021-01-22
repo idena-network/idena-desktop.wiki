@@ -26,6 +26,20 @@ In order to deploy several smart contracts having recursive references to each o
 
 Only the `push` method can change the state of the `RefundableOracleLock` smart contract. 
 
+
+## Smart contract data
+The following smart contract data can be read using the [`contract_readData`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_readdata-method) method:
+
+* `oracleVoting` (hex) 
+* `value` (byte) 
+* `successAddr` (hex) 
+* `failAddr` (hex)
+* `refundDelay` (uint64) 
+* `depositDeadline` (hex)
+* `factEvidenceFee` (byte)
+* `state` (byte)
+* `sum` (dna) 
+
 ## Methods
 
 ### `contract_deploy` and `contract_estimateDeploy` methods
