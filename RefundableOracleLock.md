@@ -17,16 +17,6 @@ All money locked on the RefundableOracleLock-loser contract is sent to the addre
 
 In order to deploy several smart contracts having recursive references to each other see [how to calculate the address of the smart contract beforehand](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#smart-contract-address).
 
-## RefundableOracleLock states
-
-- `locked`: the initial state of the smart contract. 
-- `unlocked_success`: the result on the `OracleVoting` smart contract matches the expected `Value` and the `Success address` is specified.
-- `unlocked_failed`: the result on the `OracleVoting` smart contract does not match the expected `Value` and the `Fail address` is specified.
-- `unlocked_refund` all other cases.
-
-Only the `push` method can change the state of the `RefundableOracleLock` smart contract. 
-
-
 ## Smart contract data
 The following smart contract data can be read using the [`contract_readData`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_readdata-method) method:
 
@@ -37,7 +27,11 @@ The following smart contract data can be read using the [`contract_readData`](ht
 * `refundDelay` (uint64) 
 * `depositDeadline` (hex)
 * `factEvidenceFee` (byte)
-* `state` (byte)
+* `state` (byte): Determines the state of the smart contract. Only the `push` method can change the state of the `RefundableOracleLock` smart contract. 
+  * `1` - `locked`: the initial state of the smart contract. 
+  * `2` - `unlocked_success`: the result on the `OracleVoting` smart contract matches the expected `Value` and the `Success address` is specified.
+  * `3` - `unlocked_fail`: the result on the `OracleVoting` smart contract does not match the expected `Value` and the `Fail address` is specified.
+  * `4` - `unlocked_refund` all other cases. 
 * `sum` (dna) 
 
 ## Methods
@@ -145,7 +139,7 @@ When the voting result becomes known in the referred `OracleVoting` smart contra
 
 The `push` method changes initial state of the smart contract `locked` to:
 - `unlocked_success` if the result on the `OracleVoting` smart contract matches the expected `Value` and the `Success address` is specified. Coins are sent to the `Success address` automatically.
-- `unlocked_failed` if the result on the `OracleVoting` smart contract does not match the expected `Value` and the `Fail address` is specified. Coins are sent to the `Fail address` automatically.
+- `unlocked_fail` if the result on the `OracleVoting` smart contract does not match the expected `Value` and the `Fail address` is specified. Coins are sent to the `Fail address` automatically.
 - `unlocked_refund` all the other cases. The method `refund` can be called afterwards. 
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
