@@ -1,9 +1,10 @@
 # `OracleLock` smart contract
 
 The smart contract blocks `iDNA` until the specified oracle voting result is known. 
-Once the voting at the referenced `OracleVoting` smart contract is finished anyone can call `CheckOracleVoting` and then `Push` method which sends the blocked coins to one of the two addresses:
-- `Success address` if the result on the `OracleVoting` smart contract matches the expected `Value`
-- `Fail address` in all other cases
+Once the voting at the referenced `OracleVoting` smart contract is finished, anyone can call the `checkOracleVoting` method and then the `push` method which sends the blocked coins to one of the two addresses:
+- `Success address`: if the result on the `OracleVoting` smart contract matches the expected `Value`.
+- `Fail address`: in all other cases.
+
 Both addresses have to be specified beforehand.
 
 ## Use case
@@ -28,9 +29,9 @@ See static parameters for the methods [here](https://github.com/idena-network/id
 Dynamic `args` parameter:
 
 0. `OracleVoting` (hex): the referred `OracleVoting` smart contract address.
-0.  `Value` (byte): expected voting result value on the referred `OracleVoting` smart contract (0, 1, 2...)
-0.  `Success address` (hex): the destination address for sending the all the locked coins if `Value` matches the voting result. The parameter is mandatory. 
-0.  `Fail address` (hex): the destination address for sending the all locked coins if `Value` does not match the voting result. The parameter is mandatory. 
+0.  `Value` (byte): the expected voting result value on the referred `OracleVoting` smart contract (0, 1, 2...)
+0.  `Success address` (hex): the destination address for sending the all the locked coins if the `Value` matches the voting result. The parameter is mandatory. 
+0.  `Fail address` (hex): the destination address for sending the all locked coins if the `Value` does not match the voting result. The parameter is mandatory. 
 
 Example:
 ```
@@ -73,11 +74,11 @@ Example:
 
 ### `checkOracleVoting` method
 
-When the voting result becomes known in the referred `OracleVoting` smart contract, then the `checkOracleVoting` method can be be called. Otherwise an error will be returned. The `checkOracleVoting` method can be called by anyone.
+When the voting result becomes known in the referred `OracleVoting` smart contract, the `checkOracleVoting` method can be called. Otherwise an error will be returned. The `checkOracleVoting` method can be called by anyone.
 
-The `checkOracleVoting` method changes initial state of the smart contract `locked` to:
-- `unlocked_success` if the result on the `OracleVoting` smart contract matches the expected `Value`.
-- `unlocked_failed` if the result on the `OracleVoting` smart contract does not match the expected `Value`. 
+The `checkOracleVoting` method changes the initial state of the smart contract `locked` to:
+- `unlocked_success`: if the result on the `OracleVoting` smart contract matches the expected `Value`.
+- `unlocked_failed`: if the result on the `OracleVoting` smart contract does not match the expected `Value`. 
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
@@ -101,7 +102,7 @@ See static parameters for the `call` method [here](https://github.com/idena-netw
 
 The `push` method can be called only when the state of the smart contract is `unlocked_success` or `unlocked_failed`. Otherwise an error will be returned. The `push` method can be called by anyone. The method can be called multiple times if needed. 
 
-All coins deposited at the `OracleLock` smart contract are transferred to `Success address` or `Failed address`. 
+All coins deposited at the `OracleLock` smart contract are transferred to the `Success address` or the `Failed address`. 
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
@@ -127,7 +128,7 @@ See static parameters for the `terminate` method [here](https://github.com/idena
 
 Dynamic `args` parameter:
 
-0. `Destination address` (hex): determines address where 50% of the staked coins will be transferred.
+0. `Destination address` (hex): determines the address to which 50% of the staked coins will be transferred.
 
 Example:
 ```
