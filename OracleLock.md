@@ -20,6 +20,19 @@ The contractor promises to complete the work by a certain date. The customer cre
 
 Only the `checkOracleVoting` method can change the state of the `OracleLock` smart contract. 
 
+
+## Smart contract data
+The following smart contract data can be read using the [`contract_readData`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_readdata-method) method:
+
+* `oracleVotingAddr` (hex), 
+* `value` (byte) 
+* `successAddr` (hex) 
+* `failAddr` (hex)
+* `owner(hex)` 
+* `isOracleVotingFinished` (byte) 
+* `hasVotedValue(byte)` 
+* `voted` (byte)
+
 ## Methods
 
 ### `contract_deploy` and `contract_estimateDeploy` methods
