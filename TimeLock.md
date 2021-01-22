@@ -1,6 +1,6 @@
 # `TimeLock` smart contract
 
-The `TimeLock` smart contract locks coins on the smart contract address until specified time. Once a newly mined block has a timestamp greater than that time, the coins can be transferred to any address specified by the owner.
+The `TimeLock` smart contract locks coins on the smart contract address until the specified time. Once a newly mined block has a timestamp greater than that time, the coins can be transferred to any address specified by the owner.
 
 ## Methods
 
@@ -38,13 +38,13 @@ Example:
 
 ### `transfer` method
 
-Once a newly mined block has a timestamp greater than the specified time, the `transfer` method can be called. The `transfer` method can be called only by the `owner` (address which was used to deploy the smart contract).
+Once a newly mined block has a timestamp greater than the specified time, the `transfer` method can be called. The `transfer` method can be called only by the `owner` (the address which was used to deploy the smart contract).
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
 Dynamic `args` parameter:
 
-0. `Destination` (hex): the destination address for sending the the locked coins. The parameter is mandatory.
+0. `Destination` (hex): the destination address for sending the locked coins. The parameter is mandatory.
 
 ```
 {
