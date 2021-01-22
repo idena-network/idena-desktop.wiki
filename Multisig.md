@@ -10,8 +10,8 @@ See static parameters for the methods [here](https://github.com/idena-network/id
 
 Dynamic `args` parameter:
 
-0. `Max votes` (byte): Determines the total number of participants controlling the smart contract. The value must be between the interval `1..32`
-0. `Min votes` (byte): Determines the minimum number of participants required to unlock the coins. The value must be between the interval `1..Max votes`
+0. `Max votes` (byte): Determines the total number of participants controlling the smart contract. The value must be within the interval `1..32`
+0. `Min votes` (byte): Determines the minimum number of participants required to unlock the coins. The value must be within the interval `1..Max votes`
 
 Example:
 ```
@@ -44,13 +44,13 @@ Example:
 
 ### `add` method
 
-The `add` method adds the voter's address that can vote for the transfers to unlock the coins. The `add` method can be called only by the smart contract owner. 
+The `add` method adds the voter's address that can vote for transfers to unlock the coins. The `add` method can be called only by the smart contract owner. 
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
 Dynamic `args` parameter:
 
-0. `Address` (hex): the voters address for sending the the locked coins. The parameter is mandatory.
+0. `Address` (hex): the voter's address for sending the locked coins. The parameter is mandatory.
 
 ```
 {
@@ -80,14 +80,14 @@ Dynamic `args` parameter:
 
 ### `send` method
 
-The `send` method can be called only by the voter's address. The `send` method doesn't physically send the coins. When the `send` method is called by a voter it means that the voter agrees to unlock specific amount of coins to the specified address.  
+The `send` method can be called only by the voter's address. The `send` method doesn't physically send coins. When the `send` method is called by a voter, it means that the voter agrees to unlock a specific amount of coins to the specified address.  
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
 Dynamic `args` parameter:
 
-0. `Destination` (hex): the destination address for sending the the locked coins. The parameter is mandatory.
-0. `Amount` (dna): amount of coins to transfer. The parameter is mandatory.
+0. `Destination` (hex): the destination address for sending the locked coins. The parameter is mandatory.
+0. `Amount` (dna): the amount of coins to transfer. The parameter is mandatory.
 
 ```
 {
@@ -125,8 +125,8 @@ See static parameters for the `call` method [here](https://github.com/idena-netw
 
 Dynamic `args` parameter:
 
-0. `Destination` (hex): the destination address for sending the the locked coins. The parameter is mandatory.
-0. `Amount` (dna): amount of coins to transfer. The parameter is mandatory.
+0. `Destination` (hex): the destination address for sending the locked coins. The parameter is mandatory.
+0. `Amount` (dna): the amount of coins to transfer. The parameter is mandatory.
 
 ```
 {
@@ -163,7 +163,7 @@ See static parameters for the `terminate` method [here](https://github.com/idena
 
 Dynamic `args` parameter:
 
-0. `Destination address` (hex): determines address where 50% of the staked coins will be transferred.
+0. `Destination address` (hex): determines the address to which 50% of the staked coins will be transferred.
 
 Example:
 ```
