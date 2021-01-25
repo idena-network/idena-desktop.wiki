@@ -11,7 +11,7 @@ There are following methods supported:
 1. Sending DNA coins: `send`
 2. Open Oracle voting: `vote`
 3. Authentication with a client's public key: `signin` 
-
+4. Sign and send a raw transaction: `raw`
 
 ## 1. Send DNA coins 
 URL example for sending DNA coins:
@@ -35,3 +35,12 @@ dna://signin/v1?token=session_token&
             favicon_url=https%3A%2F%2Fmywebsite.com%2Ffavicon.ico
 ```
 See more details about [Sign-in with Idena](https://github.com/idena-network/idena-desktop/wiki/Sign-in-with-Idena). 
+
+
+## 4. Sign a raw transaction
+URL example:
+```
+dna://raw/v1?tx=0x01234567891...&
+             callback_url=https%3A%2F%2Fmywebsite.com
+
+```
