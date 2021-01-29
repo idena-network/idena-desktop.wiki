@@ -46,7 +46,8 @@ For instance `OracleVoting` smart contract can be terminated after a termination
 
 ## Predefined smart contracts
 
-Currently only predefined smart contracts available to deploy. 
+Currently only predefined smart contracts available to deploy. You can find the code of the smart contracts [here](https://github.com/idena-network/idena-go/tree/master/vm/embedde). 
+
 `CodeHash` represents the algorithm of a predefined smart contract:
 
 * `0x01`: [TimeLock](https://github.com/idena-network/idena-desktop/wiki/TimeLock)
