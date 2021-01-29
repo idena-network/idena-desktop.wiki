@@ -37,7 +37,7 @@ dna://signin/v1?token=session_token&
 See more details about [Sign-in with Idena](https://github.com/idena-network/idena-desktop/wiki/Sign-in-with-Idena). 
 
 
-## 4. Sign a raw transaction
+## 4. Sign and send a raw transaction
 URL example:
 ```
 dna://raw/v1?tx=0x01234567891...&
