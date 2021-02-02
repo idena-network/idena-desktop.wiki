@@ -114,7 +114,7 @@ Dynamic `args` parameter:
           "value": "<Address>"
         },
         {
-          "index": 0,
+          "index": 1,
           "format": "dna",
           "value": "100"
         }
@@ -153,7 +153,7 @@ Dynamic `args` parameter:
           "value": "<Address>"
         },
         {
-          "index": 0,
+          "index": 1,
           "format": "dna",
           "value": "100"
         }
