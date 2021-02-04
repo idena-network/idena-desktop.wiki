@@ -5,11 +5,13 @@ A multisignature smart contract address with specified M and N locks coins. In o
 ## Smart contract data
 The following smart contract data can be read using the [`contract_readData`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_readdata-method) method:
 
-* `maxVotes` (byte)
-* `minVotes` (byte)
-* `state` (byte)
-* `count` (byte)
-* `owner` (hex)
+* `maxVotes` (byte): number of voters
+* `minVotes` (byte): min number of votes required to unlock the coins
+* `state` (byte):
+  - `1` the multisig is not initialized 
+  - `2` the multisig not initialized 
+* `count` (byte): the number of voters added. The `count` data can be fetched only while `state`=`1`
+* `owner` (hex): owner address
 
 ## Methods
 
