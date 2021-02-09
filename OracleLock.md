@@ -137,6 +137,8 @@ See static parameters for the `call` method [here](https://github.com/idena-netw
 
 ### `terminate` method
 
+The `terminate` method can be called only when the balance of the smart contract address is zero. 
+
 See static parameters for the `terminate` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_terminate-and-contract_estimateterminate-methods). 
 
 Dynamic `args` parameter:
