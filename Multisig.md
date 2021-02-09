@@ -87,11 +87,9 @@ Dynamic `args` parameter:
 ```
 
 
-
-
 ### `send` method
 
-The `send` method can be called only by the voter's address. The `send` method doesn't physically send coins. When the `send` method is called by a voter, it means that the voter agrees to unlock a specific amount of coins to the specified address.  
+The `send` method can be called only by the voter's address. The `send` method doesn't physically send coins. When the `send` method is called by a voter, it means that the voter agrees to unlock a specific amount of coins to the specified address. Voter can call the `send` method multiple times but only the latest vote will be counted.
 
 See static parameters for the `call` method [here](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_call-and-contract_estimatecall-methods). 
 
