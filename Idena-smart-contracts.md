@@ -1,17 +1,25 @@
 # Idena smart contracts
 
-_Note: Currently only predefined smart contracts available (see below)._
+## General information
+
+_Note: Currently only predefined smart contracts available (see [below](#predefined-smart-contracts))._
 
 ### Gas and Transaction fee
 
 In addition to transaction fee per byte a gas consumption has to be paid when a smart contract is called. 
 
-Fee is charged when calling the following [RPC methods](#idena-node-rpc):
+Transaction fee and gas charged when calling the following [RPC methods](#idena-node-rpc) for smart contracts:
 * `contract_deploy`
 * `contract_call`
 * `contract_terminate`
 
-You use estimation methods (see [below](#idena-node-rpc)) to get an expected amount of gas that will be consumed by the smart contract.
+### `maxFee` parameter
+
+Maximum transaction fee `maxFee` parameter must cover a sum of `txFee`+`gasCost`. 
+
+`GasCost` is calculated as a total amount of gas consumed by the smart contract operations multiplied to the current `GasPrice`.
+
+You can use estimation methods (see [below](#idena-node-rpc)) to get an expected amount of gas that will be consumed by the smart contract:
 * `contract_estimateDeploy`
 * `contract_estimateCall`
 * `contract_estimateTerminate`
@@ -26,9 +34,7 @@ Response example:
   }
 ```
 
-Maximum transaction fee `maxFee` parameter must cover a sum of `txFee`+`gasCost`. 
-
-`GasCost` is calculated as a total amount of gas consumed by the smart contract operations multiplied to the current `GasPrice`.
+The `maxFee` parameter can be omitted when calling estimation methods. 
 
 ### GasPrice
 
@@ -56,7 +62,7 @@ The contract might be terminated according to its internal rules.
 
 For instance `OracleVoting` smart contract can be terminated after a termination delay once the public voting is finished. Termination delay is proportional to the amount of coins blocked at the smart contract stake. Termination delay, days = `round( (NetworkSize * Stake) ^ 1/3 )`
 
-## Predefined smart contracts
+### Predefined smart contracts
 
 Currently only predefined smart contracts available to deploy. You can find the code of the smart contracts [here](https://github.com/idena-network/idena-go/tree/master/vm/embedde). 
 
