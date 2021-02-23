@@ -5,10 +5,22 @@ _Note: Currently only predefined smart contracts available (see below)._
 ### Gas and Transaction fee
 
 In addition to transaction fee per byte a gas consumption has to be paid when a smart contract is called. 
-You call an estimation method (see below) to get an expected amount of gas that will be consumed by the smart contract.
 
-```json
- "result": {    
+Fee is charged when calling the following [RPC methods](#idena-node-rpc):
+* `contract_deploy`
+* `contract_call`
+* `contract_terminate`
+
+You use estimation methods (see [below](#idena-node-rpc)) to get an expected amount of gas that will be consumed by the smart contract.
+* `contract_estimateDeploy`
+* `contract_estimateCall`
+* `contract_estimateTerminate`
+
+Response example:
+
+```js
+ "result": {   
+    ...
     "gasCost": "0.416",
     "txFee": "0.56"
   }
@@ -171,7 +183,8 @@ Method `contract_deploy` creates `DeployTx` transaction to deploy a smart contra
 * `codeHash`: predefined smart contract code
 * `amount`: amount of coins that will be blocked at the smart contract stake
 * `args`: dynamic list of parameters relevant to the specified smart contract
-* `maxFee`: not used for `contract_estimateDeploy`
+* `maxFee`: must cover a sum of `txFee`+`gasCost` (see [more about `maxFee`](#gas-and-transaction-fee))
+
 
 **Example:**
 ```json
