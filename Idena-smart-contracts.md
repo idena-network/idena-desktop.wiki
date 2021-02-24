@@ -374,6 +374,31 @@ Returns receipt of the specified transaction
   ]
 }
 ```
+
+**Response example:**
+
+```js
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "contract": "...",
+    "method": "...",
+    "success": false,
+    "gasUsed": 200,
+    "txHash": "0x217...",
+    "error": "index out of range",
+    "gasCost": "0.00032916392364",
+    "txFee": "0.002320605661662"
+  }
+}
+```
+
+**Errors:**
+* `index out of range`: `args` array has a missing element with required `index`. 
+
+
+
 ### `contract_events` method
 
 Returns the list of events of the specified smart contract
