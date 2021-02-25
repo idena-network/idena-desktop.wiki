@@ -9,7 +9,7 @@ The following smart contract data can be read using the [`contract_readData`](ht
 * `minVotes` (byte): min number of votes required to unlock the coins
 * `state` (byte):
   - `1` the multisig is not initialized 
-  - `2` the multisig not initialized 
+  - `2` the multisig is initialized 
 * `count` (byte): the number of voters added. The `count` data can be fetched only while `state`=`1`
 * `owner` (hex): owner address
 
@@ -32,7 +32,7 @@ Example:
     {
       "from": "<Address>",
       "amount": 100,
-      "codeHash": "0x03",
+      "codeHash": "0x05",
       "maxFee": 123,
       "args": [
         {
