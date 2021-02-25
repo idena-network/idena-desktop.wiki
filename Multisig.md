@@ -8,7 +8,7 @@ The following smart contract data can be read using the [`contract_readData`](ht
 * `maxVotes` (byte): number of voters
 * `minVotes` (byte): min number of votes required to unlock the coins
 * `state` (byte):
-  - `1` the multisig is not initialized 
+  - `1` the multisig is not initialized: the list of voters is not defined (one should not send the coins to the multisig address)
   - `2` the multisig is initialized 
 * `count` (byte): the number of voters added. The `count` data can be fetched only while `state`=`1`
 * `owner` (hex): owner address
