@@ -38,11 +38,20 @@ The `maxFee` parameter can be omitted when calling estimation methods.
 
 ### GasPrice
 
-`GasPrice` is calculated automatically by the protocol as following: `GasPrice`= `0.01`/`NetworkSize`.
+`GasPrice` is calculated automatically by the protocol. The minimum `GasPrice` is: `GasPrice`= `0.01`/`NetworkSize`.
+
+The [`bcn_feePerGas`](#bcn_feePerGas-method) method should be called to get the current `GasPrice`.
+
+Example: 
+```js
+{
+  "result": 1651527663100 //0.0000016515276631 iDNA
+}
+```
 
 ### Smart contract stake
 
-In order to deploy a new Idena smart contract stake must be locked. User has to specify the `Amount` parameter when `DeployTx` transaction is called. If the specified amount is less than a minimum stake then error message will be returned.
+In order to deploy a new Idena smart contract stake must be locked. The `amount` parameter has to be specified to lock the stake when `DeployTx` transaction is called. If the specified amount is less than a minimum stake then error message will be returned.
 
 ```json
   "error": {
@@ -434,5 +443,19 @@ Subscribes/unsubscribes from the specified event of the smart contract
     "<smart contract address>",
     "<event name>"
   ]
+}
+```
+
+### `bcn_feePerGas` method
+
+The method returns the current `GasPrice`. 
+
+**Example:**
+```
+{
+  "method": "bcn_feePerGas",
+  "params": [],
+  "id": 1,
+  "key": "<API key>"
 }
 ```
