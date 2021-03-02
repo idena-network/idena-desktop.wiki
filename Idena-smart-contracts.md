@@ -319,6 +319,56 @@ Returns requested data of the smart contract's state.
 }
 ```
 
+### `contract_iterateMap` method
+
+Returns requested array data (`map`) of the smart contract's state and continuation token to iterate the data.
+
+**Parameters:**
+* `contract`: smart contract address
+* `map`: the name of the requested array data (see maps available for the specific smart contract)
+* `continuationToken`: iteration token should be `null` for the first call
+* `keyFormat`: key format of the requested array data
+* `valueFormat`: data format of the requested array data
+
+**Example:**
+```js
+{
+  "method": "contract_iterateMap",
+  "params": [
+    "<smart contract address>",
+    "addr", //map name
+    null, //continuationToken
+    "hex", //keyFormat
+    "hex", //valueFormat
+    10
+  ]
+}
+```
+
+### `contract_readMap` method
+
+Returns requested value for the given key from the array data (`map`) of the smart contract's state.
+
+**Parameters:**
+* `contract`: smart contract address
+* `map`: the name of the requested array data (see maps available for the specific smart contract)
+* `key`: key of the requested array data
+* `valueFormat`: data format of the requested array data
+
+**Example:**
+```js
+{
+  "method": "contract_readMap",
+  "params": [
+    "<smart contract address>",
+    "addr",
+    "0x725....70", //key in the array data
+    "hex"
+  ]
+}
+```
+
+
 ### `contract_readonlyCall` method
 
 Calls specified smart contract's method without changing the state. 
