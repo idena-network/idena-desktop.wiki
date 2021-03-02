@@ -13,6 +13,12 @@ The following smart contract data can be read using the [`contract_readData`](ht
 * `count` (byte): the number of voters added. The `count` data can be fetched only while `state`=`1`
 * `owner` (hex): owner address
 
+The following smart contract array data can be read using the [`contract_iterateMap`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_iteratemap-method) and [`contract_readMap`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_readmap-method) methods:
+
+* `addr`: the votes given for the specific destination address where to unlock the coins (you can use `amount` map with the same indexes to determine amount for each vote)
+* `amount`: the votes given for the specific amount to unlock the coins
+
+
 ## Methods
 
 ### `contract_deploy` and `contract_estimateDeploy` methods
