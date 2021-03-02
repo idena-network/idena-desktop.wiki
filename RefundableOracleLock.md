@@ -34,6 +34,11 @@ The following smart contract data can be read using the [`contract_readData`](ht
   * `4` - `unlocked_refund` all other cases. 
 * `sum` (dna): total sum of deposited coins
 
+
+The following smart contract array data can be read using the [`contract_iterateMap`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_iteratemap-method) and [`contract_readMap`](https://github.com/idena-network/idena-desktop/wiki/Idena-smart-contracts#contract_readmap-method) methods:
+
+* `deposits`: amount of coins deposited by each user
+
 ## Methods
 
 ### `contract_deploy` and `contract_estimateDeploy` methods
