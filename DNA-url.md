@@ -16,7 +16,10 @@ There are following methods supported:
 ## 1. Send DNA coins 
 URL example for sending DNA coins:
 ```
-dna://send/v1?address=0x01234567891...&amount=123&comment=mycomment
+dna://send/v1?address=0x01234567891asdasd&
+              amount=123&
+              comment=mycomment
+              callback_url=https%3A%2F%2Fmywebsite.com
 ```
 
 ## 2. Open Oracle voting
