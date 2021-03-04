@@ -18,7 +18,7 @@ URL example for sending DNA coins:
 ```
 dna://send/v1?address=0x01234567891asdasd&
               amount=123&
-              comment=mycomment
+              comment=mycomment&
               callback_url=https%3A%2F%2Fmywebsite.com
 ```
 
