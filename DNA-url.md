@@ -21,6 +21,10 @@ dna://send/v1?address=0x01234567891asdasd&
               comment=mycomment&
               callback_url=https%3A%2F%2Fmywebsite.com
 ```
+Once send transaction is successfully is sent by user the `callback_url` is opened in a browser with `tx` hash parameter as follows:
+```
+https://mywebsite.com?tx=0xFd242hGRg2dsdwertu23Fd242hGRg2dsd
+```
 
 ## 2. Open Oracle voting
 URL example for opening Oracle voting form:
