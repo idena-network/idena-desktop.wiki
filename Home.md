@@ -1,1 +1,2 @@
-Welcome to the Idena wiki!
+Hello!
+This wiki page has been moved to https://docs.idena.io
