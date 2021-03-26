@@ -1,1 +1,1 @@
-This wiki page has been moved to https://docs.idena.io/docs/node/refundable-oracle-lock
+This wiki page has been moved to https://docs.idena.io/docs/developer/node/refundable-oracle-lock
