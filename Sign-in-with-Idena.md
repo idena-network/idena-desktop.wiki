@@ -1,1 +1,1 @@
-This wiki page has been moved to https://docs.idena.io/docs/desktop/sign-in
+This wiki page has been moved to https://docs.idena.io/docs/developer/desktop/sign-in
