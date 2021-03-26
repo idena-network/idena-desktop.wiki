@@ -1,1 +1,1 @@
-This wiki page has been moved to https://docs.idena.io/docs/node/smart-contracts
+This wiki page has been moved to https://docs.idena.io/docs/developer/node/smart-contracts
