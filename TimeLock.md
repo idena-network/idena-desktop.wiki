@@ -1,1 +1,1 @@
-This wiki page has been moved to https://docs.idena.io/docs/node/time-lock
+This wiki page has been moved to https://docs.idena.io/docs/developer/node/time-lock
